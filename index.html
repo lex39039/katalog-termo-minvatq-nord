@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ПТК «СтройТех» — фасадные термопанели</title>
-  <meta name="description" content="ПТК «СтройТех» — производство и поставка фасадных термопанелей. г. Кемерово / Ростовская обл., г. Аксай.">
+  <title>СтройТех — Фасадные термопанели на базальтовой минеральной вате</title>
+  <meta name="description" content="Фасадные термопанели «СтройТех» на базальтовой минеральной вате: негорючее утепление, звукоизоляция и отделка натуральной мраморной крошкой. Кемеровская область.">
   <style>
     * { box-sizing: border-box; }
 
@@ -30,25 +30,74 @@
       font-size: 18px;
       font-weight: 700;
       color: #E04608;
-      margin: 0 0 4px;
+      margin: 0;
     }
-    .brand-sub {
-      font-size: 13px;
-      color: #555;
+
+    /* ---------- Внутренний контейнер для вставок ---------- */
+    .inset {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    /* ---------- Вступление / первый экран ---------- */
+    .hero {
+      margin: 18px 0 8px;
+      padding: 28px 28px 26px;
+      background: linear-gradient(135deg, #ffffff 0%, #fdf1ea 100%);
+      border: 1px solid rgba(224,70,8,.22);
+      border-left: 6px solid #E04608;
+      border-radius: 10px;
+    }
+    .hero__kicker {
       margin: 0 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #E04608;
     }
-    .contacts {
-      font-size: 13px;
+    .hero__title {
+      margin: 0 0 12px;
+      font-size: 26px;
+      line-height: 1.22;
+      color: #222;
+    }
+    .hero__lead {
+      margin: 0 0 10px;
+      font-size: 15px;
       line-height: 1.6;
       color: #333;
     }
-    .contacts a {
-      color: #E04608;
-      text-decoration: none;
-      font-weight: 600;
+    .hero__lead:last-of-type { margin-bottom: 0; }
+    .hero__features {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
     }
-    .contacts a:hover { text-decoration: underline; }
-    .contacts span { color: #777; }
+    .hero__features li {
+      background: #fff;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .hero__features strong {
+      color: #E04608;
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .hero__features span {
+      font-size: 12px;
+      line-height: 1.35;
+      color: #666;
+    }
 
     /* ---------- Заголовок раздела ---------- */
     .page-title {
@@ -92,6 +141,29 @@
       object-fit: cover;
       border-radius: 8px 8px 0 0;
     }
+    /* ---------- Однотонная матовая плашка ----------
+       Только базовый цвет оттенка (inline background-color) и
+       микро-крап дроблёной мраморной крошки поверх. Без глянца,
+       бликов, полосок и разводов. */
+    .card__swatch {
+      position: relative;
+      overflow: hidden;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.05);
+    }
+
+    /* Мелкозернистая матовая фактура крошки («мелкая шубка»):
+       микроскопический SVG-шум feTurbulence, без бликов и градиентов */
+    .card__swatch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='grain' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23grain)' opacity='.5'/%3E%3C/svg%3E");
+      background-size: 120px 120px;
+      background-repeat: repeat;
+      mix-blend-mode: overlay;
+      opacity: .4;
+      pointer-events: none;
+    }
     .card__title {
       font-size: 15px;
       font-weight: 600;
@@ -133,12 +205,188 @@
       border-color: #DD3F00;
     }
 
+    /* ---------- Информационные блоки ---------- */
+    .info-block {
+      margin: 0 0 32px;
+      padding: 26px 28px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,.12);
+      border-radius: 10px;
+    }
+    .info-block__label {
+      margin: 0 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: #E04608;
+    }
+    .info-block__title {
+      margin: 0 0 14px;
+      font-size: 22px;
+      line-height: 1.25;
+      color: #222;
+    }
+    .info-block__subtitle {
+      margin: 20px 0 8px;
+      font-size: 17px;
+      line-height: 1.3;
+      color: #222;
+    }
+    .info-block__text {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #333;
+    }
+    .info-block__list {
+      margin: 0 0 16px;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #333;
+    }
+    .info-block__list li { margin-bottom: 7px; }
+    .info-block__list strong,
+    .steps strong { color: #222; }
+    .info-block__note {
+      margin: 16px 0 4px;
+      padding: 14px 16px;
+      background: #fdf1ea;
+      border-left: 4px solid #E04608;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1.55;
+      color: #333;
+    }
+    .info-block__btn {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 13px 26px;
+      background: #E04608;
+      color: #fff;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 2px solid #E04608;
+      border-radius: 100px;
+      transition: background .2s, border-color .2s;
+    }
+    .info-block__btn:hover {
+      background: #B93500;
+      border-color: #DD3F00;
+    }
+
+    /* ---------- Пульсирующая кнопка «Получить консультацию» ---------- */
+    .cta-wrap {
+      margin: 0 0 32px;
+      text-align: center;
+    }
+    .cta-btn {
+      display: inline-block;
+      padding: 14px 40px;
+      background: #E04608;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 100px;
+      animation: cta-pulse 2.4s ease-in-out infinite;
+    }
+    .cta-btn:hover {
+      background: #B93500;
+      animation-play-state: paused;
+    }
+    @keyframes cta-pulse {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(224,70,8,.45);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(224,70,8,0);
+        transform: scale(1.03);
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cta-btn { animation: none; }
+    }
+
+    /* ---------- Габариты ---------- */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 8px 0 16px;
+    }
+    .spec {
+      background: #fafafa;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .spec strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 19px;
+      line-height: 1.15;
+      color: #E04608;
+    }
+    .spec span {
+      font-size: 12.5px;
+      line-height: 1.35;
+      color: #555;
+    }
+
+    /* ---------- Монтаж ---------- */
+    .steps {
+      margin: 0 0 6px;
+      padding-left: 20px;
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #333;
+    }
+    .steps li { margin-bottom: 6px; }
+    .schemes {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .scheme {
+      margin: 0;
+      padding: 10px;
+      background: #fafafa;
+      border: 1px solid #e6e6e6;
+      border-radius: 8px;
+    }
+    .scheme img {
+      display: block;
+      width: 100%;
+      height: auto;
+      min-height: 220px;
+      border-radius: 6px;
+      background: #fff;
+    }
+    .scheme figcaption {
+      margin-top: 8px;
+      font-size: 13px;
+      text-align: center;
+      color: #555;
+    }
+
     /* ---------- Мобильная версия ---------- */
     @media (max-width: 767px) {
       .header { padding: 12px; }
       .brand { font-size: 16px; }
-      .brand-sub { font-size: 12px; }
-      .contacts { font-size: 12px; }
+      .inset { padding: 0 10px; }
+      .hero { margin: 12px 0 8px; padding: 18px 16px; border-left-width: 4px; }
+      .hero__kicker { font-size: 11px; }
+      .hero__title { font-size: 20px; }
+      .hero__lead { font-size: 13.5px; }
+      .hero__features { grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+      .hero__features li { padding: 8px 10px; }
+      .hero__features strong { font-size: 16px; }
+      .hero__features span { font-size: 11px; }
       .page-title { font-size: 19px; padding: 0 12px; }
       .catalog { padding: 6px 10px 30px; gap: 10px; }
       .card { padding: 8px; }
@@ -147,6 +395,18 @@
       .card__cat { font-size: 10px; margin: 0 0 6px; }
       .card__price { font-size: 16px; margin: 0 0 8px; }
       .card__btn { font-size: 13px; padding: 8px 0; }
+      .info-block { margin: 0 0 24px; padding: 18px 16px; }
+      .info-block__title { font-size: 18px; }
+      .info-block__subtitle { font-size: 15.5px; }
+      .info-block__text,
+      .info-block__list,
+      .steps { font-size: 13.5px; }
+      .info-block__note { font-size: 13px; padding: 12px 13px; }
+      .info-block__btn { display: block; text-align: center; padding: 12px 16px; font-size: 14px; }
+      .spec-grid { grid-template-columns: 1fr; gap: 8px; }
+      .spec strong { font-size: 18px; }
+      .schemes { grid-template-columns: 1fr; }
+      .scheme img { min-height: 180px; }
     }
 
     /* ---------- Подвал ---------- */
@@ -167,162 +427,303 @@
 
   <header class="header">
     <div class="header-inner">
-      <h1 class="brand">ПТК «СтройТех»</h1>
-      <p class="brand-sub">Производство и поставка фасадных термопанелей</p>
-      <div class="contacts">
-        <div><span>г. Кемерово / Ростовская обл., г. Аксай</span></div>
-        <div>Тел.: <a href="tel:+79897245295">+7 (989) 724-52-95</a></div>
-        <div>E-mail: <a href="mailto:gladsclad@mail.ru">gladsclad@mail.ru</a></div>
-        <div>Поставщик: ИП Гладнев Валерий Витальевич</div>
-        <div>ИНН 610205498894, ОГРНИП 324619600177581</div>
-      </div>
+      <h1 class="brand">СтройТех — Фасадные термопанели</h1>
     </div>
   </header>
 
-  <h2 class="page-title">Норд лайт</h2>
+  <main>
 
-  <main class="catalog">
+    <div class="inset">
+      <section class="hero">
+        <p class="hero__kicker">Фасадные термопанели · Кемеровская область</p>
+        <h2 class="hero__title">Утепление, звукоизоляция и отделка натуральным камнем — за один слой</h2>
+        <p class="hero__lead">«СтройТех» предлагает фасадные термопанели на базальтовой минеральной вате, произведённые по специальной немецкой технологии. Это система 3 в 1: негорючее утепление, звукоизоляция и финишная отделка из натуральной мраморной крошки на эластичном связующем.</p>
+        <p class="hero__lead">Панель готова к монтажу и фиксируется механически — без мокрых процессов, трещин и нагрузки на фундамент. Эластичное связующее компенсирует сезонные деформации, поэтому декоративный слой сохраняет целостность при перепадах температур.</p>
+        <p class="hero__lead">Все термопанели выпускаются исключительно в однотонном исполнении: широкая палитра оттенков натурального камня, но поверхность всегда единая и монолитная — без имитации кирпичной кладки, рваного камня, рустов или полос. Такой фасад читается как ровная, спокойная плоскость, где работает цвет и фактура крошки, а не рисунок.</p>
+        <ul class="hero__features">
+          <li><strong>3 в 1</strong><span>утепление, звукоизоляция, декор</span></li>
+          <li><strong>НГ</strong><span>негорючая базальтовая вата</span></li>
+          <li><strong>50 мм</strong><span>готовая термопанель</span></li>
+          <li><strong>2 формата</strong><span>1000×600 и 500×600 мм</span></li>
+        </ul>
+      </section>
+    </div>
 
-    <!-- 1 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to01.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/osnovnoe-scaled-1-1024x768.jpg" alt="Термопанель однотонная TO01">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO01</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to01.html">К товару</a>
-    </article>
+    <div class="inset cta-wrap">
+      <a class="cta-btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Получить консультацию</a>
+    </div>
 
-    <!-- 2 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to10.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/osnovnoe-to-10-1024x607.jpg" alt="Термопанель однотонная TO02">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO02</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to10.html">К товару</a>
-    </article>
+    <h2 class="page-title">Каталог оттенков</h2>
 
-    <!-- 3 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to12.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/to12-sverhu-10-scaled-1-1024x768.jpg" alt="Термопанель однотонная TO03">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO03</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to12.html">К товару</a>
-    </article>
+    <!-- Первая часть каталога: 6 карточек (3 ряда по 2) -->
+    <div class="catalog">
 
-    <!-- 4 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to17.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/to17-osnovnoe-1024x768.jpg" alt="Термопанель однотонная TO04">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO04</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to17.html">К товару</a>
-    </article>
+      <!-- 1 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: слоновая кость" style="background-color:#e3d7bf;"></div>
+        <h3 class="card__title">Термопанель однотонная TO01 «Слоновая кость»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
 
-    <!-- 5 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to11.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/osnovnoe-to-11.jpg" alt="Термопанель однотонная TO05">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO05</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to11.html">К товару</a>
-    </article>
+      <!-- 2 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: песчаник" style="background-color:#c9ae83;"></div>
+        <h3 class="card__title">Термопанель однотонная TO02 «Песчаник»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
 
-    <!-- 6 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to06.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/to06-osnovnoe-scaled-1-1024x768.jpg" alt="Термопанель однотонная TO06">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO06</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to06.html">К товару</a>
-    </article>
+      <!-- 3 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: травертин" style="background-color:#d5c2a2;"></div>
+        <h3 class="card__title">Термопанель однотонная TO03 «Травертин»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
 
-    <!-- 7 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to08.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/osnovnoe-to-08.jpg" alt="Термопанель однотонная TO07">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO07</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to08.html">К товару</a>
-    </article>
+      <!-- 4 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: терракота" style="background-color:#b86443;"></div>
+        <h3 class="card__title">Термопанель однотонная TO04 «Терракота»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
 
-    <!-- 8 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to03.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/1715242453306-1024x501.jpg" alt="Термопанель однотонная TO08">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO08</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to03.html">К товару</a>
-    </article>
+      <!-- 5 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: графит" style="background-color:#474c53;"></div>
+        <h3 class="card__title">Термопанель однотонная TO05 «Графит»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
 
-    <!-- 9 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to02.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/t002-osnovnoe-scaled-1-1024x768.jpg" alt="Термопанель однотонная TO09">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO09</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to02.html">К товару</a>
-    </article>
+      <!-- 6 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: белый мрамор" style="background-color:#e7e3dc;"></div>
+        <h3 class="card__title">Термопанель однотонная TO06 «Белый мрамор»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
 
-    <!-- 10 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to15.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/to15-makro-1024x677.jpg" alt="Термопанель однотонная TO10">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO10</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to15.html">К товару</a>
-    </article>
+    </div>
 
-    <!-- 11 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to09.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/to09-osnovnoe-scaled-1-1024x725.jpg" alt="Термопанель однотонная TO11">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO11</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to09.html">К товару</a>
-    </article>
+    <!-- Информационный блок №1 -->
+    <div class="inset">
+      <section class="info-block">
+        <p class="info-block__label">Технология</p>
+        <h2 class="info-block__title">Базальтовая минеральная вата или пенополистирол: в чём принципиальная разница</h2>
+        <p class="info-block__text">Панели на пенополистироле (ППС/ЭППС) — это горючий утеплитель с декоративным покрытием. Базальтовая термопанель устроена иначе: в её основе — минеральная вата из горных пород, которая работает как негорючий барьер и одновременно обеспечивает паропроницаемость фасада.</p>
+        <ul class="info-block__list">
+          <li><strong>Негорючесть (НГ).</strong> Базальтовая вата относится к классу негорючих материалов (НГ): не поддерживает горение и не выделяет токсичный дым. Пенополистирол горюч, плавится и при пожаре становится источником ядовитых продуктов.</li>
+          <li><strong>Фасад «дышит».</strong> Базальтовая вата паропроницаема: водяной пар свободно выходит из стены, поэтому под облицовкой не копится влага — нет сырости и грибка.</li>
+          <li><strong>Суровые сибирские перепады температур.</strong> Базальтовое волокно не даёт усадки и не теряет форму при морозах и жаре, поэтому фасад сохраняет геометрию и теплоизоляционные свойства десятилетиями.</li>
+          <li><strong>Не только частный дом.</strong> Благодаря пожарной безопасности и надёжности термопанели применяются не только в частном домостроении, но и сертифицированы для коммерческих объектов, промышленных зданий и высотного строительства.</li>
+        </ul>
+        <a class="info-block__btn" href="assets/docs/tehnicheskie-harakteristiki.pdf" download>Скачать технические характеристики (PDF)</a>
+      </section>
+    </div>
 
-    <!-- 12 -->
-    <article class="card">
-      <a href="catalog/nord-lajt/termopanel-odnotonnaya-to12.html">
-        <img class="card__img" src="https://nordgk.ru/wp-content/uploads/2024/02/to12-sverhu-10-scaled-1-1024x768.jpg" alt="Термопанель однотонная TO12">
-      </a>
-      <h3 class="card__title">Термопанель однотонная TO12</h3>
-      <p class="card__cat">Категория: <a href="catalog/nord-lajt/">Норд лайт</a></p>
-      <p class="card__price">1068 ₽</p>
-      <a class="card__btn" href="catalog/nord-lajt/termopanel-odnotonnaya-to12.html">К товару</a>
-    </article>
+    <!-- Вторая часть каталога: оставшиеся 18 карточек -->
+    <div class="catalog">
+
+      <!-- 7 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: серый мрамор" style="background-color:#9fa4aa;"></div>
+        <h3 class="card__title">Термопанель однотонная TO07 «Серый мрамор»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 8 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: чёрный мрамор" style="background-color:#202327;"></div>
+        <h3 class="card__title">Термопанель однотонная TO08 «Чёрный мрамор»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 9 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: серо-зелёный сланец" style="background-color:#6b7972;"></div>
+        <h3 class="card__title">Термопанель однотонная TO09 «Сланец серо-зелёный»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 10 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: тёмный сланец" style="background-color:#3a3f43;"></div>
+        <h3 class="card__title">Термопанель однотонная TO10 «Тёмный сланец»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 11 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: кварц" style="background-color:#dbd3c5;"></div>
+        <h3 class="card__title">Термопанель однотонная TO11 «Кварц»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 12 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: бежевый мрамор" style="background-color:#cbb391;"></div>
+        <h3 class="card__title">Термопанель однотонная TO12 «Бежевый мрамор»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 13 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: капучино" style="background-color:#b59b80;"></div>
+        <h3 class="card__title">Термопанель однотонная TO13 «Капучино»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 14 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: мокко" style="background-color:#725342;"></div>
+        <h3 class="card__title">Термопанель однотонная TO14 «Мокко»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 15 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: медный травертин" style="background-color:#b67c5b;"></div>
+        <h3 class="card__title">Термопанель однотонная TO15 «Медный травертин»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 16 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: кремовый известняк" style="background-color:#e4d7c1;"></div>
+        <h3 class="card__title">Термопанель однотонная TO16 «Кремовый известняк»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 17 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: серебристый сланец" style="background-color:#949ca0;"></div>
+        <h3 class="card__title">Термопанель однотонная TO17 «Серебристый сланец»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 18 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: антрацит" style="background-color:#2c3035;"></div>
+        <h3 class="card__title">Термопанель однотонная TO18 «Антрацит»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 19 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: медовый оникс" style="background-color:#c6964f;"></div>
+        <h3 class="card__title">Термопанель однотонная TO19 «Медовый оникс»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 20 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: розовый кварц" style="background-color:#d9b8ae;"></div>
+        <h3 class="card__title">Термопанель однотонная TO20 «Розовый кварц»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 21 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: светлый гранит" style="background-color:#beb7ae;"></div>
+        <h3 class="card__title">Термопанель однотонная TO21 «Светлый гранит»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 22 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: тёмный гранит" style="background-color:#42454a;"></div>
+        <h3 class="card__title">Термопанель однотонная TO22 «Тёмный гранит»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 23 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: зелёный мрамор" style="background-color:#5a6c52;"></div>
+        <h3 class="card__title">Термопанель однотонная TO23 «Зелёный мрамор»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+      <!-- 24 -->
+      <article class="card">
+        <div class="card__img card__swatch" role="img" aria-label="Оттенок: коричневый мрамор" style="background-color:#644835;"></div>
+        <h3 class="card__title">Термопанель однотонная TO24 «Коричневый мрамор»</h3>
+        <p class="card__price">1068 ₽</p>
+        <a class="card__btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Заказать</a>
+      </article>
+
+    </div>
+
+    <!-- Информационный блок №2 -->
+    <div class="inset">
+      <section class="info-block">
+        <p class="info-block__label">Размеры и монтаж</p>
+        <h2 class="info-block__title">Габариты, утепление 100 мм и устройство фасадного «пирога»</h2>
+
+        <h3 class="info-block__subtitle">Только два формата — толщина строго 50 мм</h3>
+        <p class="info-block__text">Панели производятся только в двух форматах — 1000×600 мм и 500×600 мм. Толщина панели строго 50 мм: других размеров и толщин нет.</p>
+        <div class="spec-grid">
+          <div class="spec"><strong>1000×600 мм</strong><span>основной формат панели</span></div>
+          <div class="spec"><strong>500×600 мм</strong><span>доборный формат панели</span></div>
+          <div class="spec"><strong>50 мм</strong><span>толщина — строго</span></div>
+        </div>
+
+        <div class="info-block__note">
+          <strong>Если по теплотехническому расчёту или проекту требуется утепление 100 мм.</strong> Первым слоем к стене монтируется обычная минеральная вата толщиной 50 мм — более бюджетное решение, а поверх неё — готовая термопанель 50 мм. Такой вариант экономит бюджет без потери качества и эстетики фасада.
+        </div>
+
+        <h3 class="info-block__subtitle">Пример и схема монтажа</h3>
+        <p class="info-block__text">Фасадный «пирог» собирается послойно:</p>
+        <ol class="steps">
+          <li><strong>Основание</strong> — бетон, кирпич, газоблок, дерево или металл.</li>
+          <li><strong>Выравнивающий слой</strong> — при необходимости, по неровностям основания.</li>
+          <li><strong>Утеплитель на базальтовой основе</strong> — минеральная вата (слой 50 мм; при требовании 100 мм — 50 мм минеральной ваты плюс термопанель 50 мм).</li>
+          <li><strong>Декоративный слой</strong> — гибкий мрамор: натуральная мраморная крошка на эластичном связующем.</li>
+          <li><strong>Механическая фиксация</strong> — фасадными дюбелями с окрашенной шляпкой в цвет панели.</li>
+        </ol>
+
+        <div class="schemes">
+          <figure class="scheme">
+            <img src="assets/img/montazh-uzel-krepleniya.png" alt="Разрез узла крепления фасадной термопанели дюбелем" loading="lazy">
+            <figcaption>Разрез узла крепления</figcaption>
+          </figure>
+          <figure class="scheme">
+            <img src="assets/img/montazh-sloi-steny-3d.png" alt="3D-схема слоёв стены с фасадной термопанелью" loading="lazy">
+            <figcaption>3D-схема слоёв стены</figcaption>
+          </figure>
+        </div>
+
+        <div class="cta-wrap" style="margin-top: 22px;">
+          <a class="cta-btn" href="https://max.ru/u/f9LHodD0cOKDj9qPUlAJP8L8_8ruwrHEnDxes6Bf8S1naWyK-l1bdOWxj3o" target="_blank" rel="noopener noreferrer">Получить консультацию</a>
+        </div>
+      </section>
+    </div>
 
   </main>
 
   <footer class="footer">
     <div class="footer-inner">
-      <p><strong>ПТК «СтройТех»</strong> — производство и поставка фасадных термопанелей</p>
-      <p>г. Кемерово / Ростовская обл., г. Аксай</p>
-      <p>Поставщик: ИП Гладнев Валерий Витальевич, ИНН 610205498894, ОГРНИП 324619600177581</p>
-      <p>Тел.: <a href="tel:+79897245295">+7 (989) 724-52-95</a> · E-mail: <a href="mailto:gladsclad@mail.ru">gladsclad@mail.ru</a></p>
+      <p><strong>СтройТех</strong> — фасадные термопанели</p>
+      <p>Регион работы: Кемеровская область</p>
     </div>
   </footer>
 
